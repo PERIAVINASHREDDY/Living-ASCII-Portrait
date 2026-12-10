@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="description" content="Upload a photo and watch it turn into a living ASCII portrait. Move your cursor to ripple the characters; the eyes blink and follow you." />
+  <title>Living ASCII Portrait</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="wallpaper" aria-label="Living ASCII Portrait"></canvas>
+
+  <!-- Centered upload box -->
+  <main id="overlay" class="overlay" data-ui>
+    <div class="panel">
+      <p class="eyebrow">LIVING ASCII PORTRAIT</p>
+
+      <label id="drop" class="drop" for="file" tabindex="0">
+        <input id="file" type="file" accept="image/*" hidden />
+        <pre class="glyph" aria-hidden="true">+----------+
+|  .:-=+*  |
+|  :+#%@*  |
+|  -*@08+  |
+|  .=*+-:  |
++----------+</pre>
+        <span class="drop-title" id="drop-title">Drop your photo here</span>
+        <span class="drop-sub" id="drop-sub">or click to choose an image &middot; you can also paste one</span>
+        <span class="bar" id="bar" aria-hidden="true"><i></i></span>
+      </label>
+
+      <p class="note">Processed on your device. Your photo is never uploaded.</p>
+      <button id="demo" class="link" type="button">or try the portrait</button>
+    </div>
+  </main>
+
+  <!-- Controls shown once a portrait is running -->
+  <div id="hud" class="hud" data-ui hidden>
+    <button id="again" type="button">&uarr; New photo</button>
+    <button id="invert" type="button" aria-pressed="false">Invert</button>
+  </div>
+
+  
+
+  <script src="portrait-builder.js"></script>
+  <script src="wallpaper.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

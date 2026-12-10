@@ -1,0 +1,151 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --fg: #e9edf2;
+  --dim: rgba(233, 237, 242, 0.55);
+  --line: rgba(233, 237, 242, 0.28);
+  --mono: "SF Mono", "Menlo", "Consolas", "Liberation Mono", "Courier New", monospace;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #000;
+  color: var(--fg);
+  font-family: var(--mono);
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+#wallpaper {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  display: block;
+  background-color: #000;
+}
+
+/* ---------- centered upload box ---------- */
+.overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(20px, env(safe-area-inset-top)) 20px max(20px, env(safe-area-inset-bottom));
+  background: radial-gradient(ellipse at center, rgba(0,0,0,0.55) 0%, #000 75%);
+  transition: opacity 0.7s ease, visibility 0.7s;
+  z-index: 10;
+}
+.overlay.gone { opacity: 0; visibility: hidden; pointer-events: none; }
+
+.panel {
+  width: min(460px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  text-align: center;
+}
+
+.eyebrow { font-size: 11px; letter-spacing: 0.42em; color: var(--dim); padding-left: 0.42em; }
+
+.drop {
+  position: relative;
+  width: 100%;
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 28px 20px;
+  border: 1px dashed var(--line);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.02);
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color 0.25s, background 0.25s, transform 0.25s;
+}
+.drop:hover, .drop:focus-visible, .drop.over {
+  border-color: rgba(233, 237, 242, 0.85);
+  background: rgba(255, 255, 255, 0.06);
+  outline: none;
+}
+.drop.over { transform: scale(1.015); }
+.drop.busy { pointer-events: none; }
+
+.glyph {
+  font: 500 13px/1.15 var(--mono);
+  color: var(--fg);
+  opacity: 0.85;
+  margin-bottom: 6px;
+  animation: pulse 3.2s ease-in-out infinite;
+}
+@keyframes pulse { 50% { opacity: 0.4; } }
+
+.drop-title { font-size: 17px; letter-spacing: 0.02em; }
+.drop-sub { font-size: 12px; color: var(--dim); line-height: 1.5; max-width: 30ch; }
+
+.bar { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; opacity: 0; transition: opacity 0.2s; }
+.bar i { display: block; height: 100%; width: 35%; background: var(--fg); animation: slide 1.1s ease-in-out infinite; }
+.drop.busy .bar { opacity: 1; }
+@keyframes slide { from { transform: translateX(-100%); } to { transform: translateX(300%); } }
+
+.note { font-size: 11px; color: var(--dim); }
+.drop.error { border-color: #ff6b6b; }
+.drop.error .drop-sub { color: #ff9a9a; }
+
+.link, .hud button {
+  font: inherit;
+  font-size: 12px;
+  color: var(--dim);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+.link { text-decoration: underline; text-underline-offset: 3px; }
+.link:hover, .link:focus-visible { color: var(--fg); outline: none; }
+
+/* ---------- controls while a portrait runs ---------- */
+.hud {
+  position: fixed;
+  top: max(14px, env(safe-area-inset-top));
+  right: 14px;
+  display: flex;
+  gap: 8px;
+  z-index: 5;
+  opacity: 0.55;
+  transition: opacity 0.25s;
+}
+.hud:hover, .hud:focus-within { opacity: 1; }
+.hud[hidden] { display: none; }
+.hud button {
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(6px);
+}
+.hud button:hover, .hud button:focus-visible, .hud button[aria-pressed="true"] {
+  color: #000; background: var(--fg); border-color: var(--fg); outline: none;
+}
+
+.credit {
+  position: fixed;
+  left: 0; right: 0;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  text-align: center;
+  font-size: 11px;
+  color: var(--dim);
+  z-index: 20;
+  pointer-events: none;
+}
+.credit a { color: inherit; pointer-events: auto; text-decoration: none; border-bottom: 1px solid var(--line); }
+.credit a:hover { color: var(--fg); }
+
+@media (max-width: 480px) { .drop { min-height: 240px; } }
